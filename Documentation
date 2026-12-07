@@ -1,0 +1,16 @@
+Docker Compose
+Review docs/deployment.md before using Compose. The supplied compose file starts the API and PostgreSQL foundation; persistent hunt workflow, OIDC, a production UI, and anomaly jobs are roadmap items, not yet implemented. Set secrets outside source control and configure a reverse proxy/TLS before use beyond a local test environment.
+
+Wazuh scope
+The initial connector searches the configured Wazuh Indexer alert index pattern. It validates time ranges and only accepts a limited set of canonical fields/operators. Use a dedicated Wazuh/OpenSearch identity restricted to read-only access to the required alert indices. See Wazuh integration.
+
+Documentation
+Methodology and requirements
+Architecture and roadmap
+Wazuh connector and live test plan
+Security and threat model
+On-prem deployment
+Testing and acceptance criteria
+Connector development
+Safety and authorization
+Only connect to SIEMs and data for which you have explicit authorization. Searches are read-only, but alert data can contain sensitive personal, customer, or operational information. Apply least privilege, access restrictions, retention rules, and audit controls appropriate to your organization. Anomaly results are leads—not proof of compromise.
